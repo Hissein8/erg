@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ERG, la mer de sable qui chante</title>
+  <meta name="description" content="Un désert vibrant à explorer en char à voile. Chaque diapason réveillé redessine les dunes." />
+  <meta name="theme-color" content="#f2dcc0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f0b9a4'/%3E%3Cpath d='M10 4v13a6 6 0 0 0 12 0V4M16 23v6' fill='none' stroke='%232b1834' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <style>body { background: #f2dcc0; } [data-state='loading'] #ui { visibility: hidden; }</style>
+</head>
+<body data-state="loading">
+  <canvas id="world" aria-label="Désert en trois dimensions. Flèches pour naviguer, espace pour frapper le sable."></canvas>
+
+  <div id="ui">
+    <header id="intro">
+      <h1>ERG</h1>
+      <p>Une mer de dunes posée sur une plaque qui vibre. Sept diapasons y dorment. Traversez-les, et le désert change de forme.</p>
+      <button id="start" type="button">Frapper le sable</button>
+    </header>
+
+    <div id="note" role="status"></div>
+    <div id="caption" role="status"></div>
+    <div id="hint" role="status"></div>
+
+    <nav id="scale" aria-label="Notes"></nav>
+    <button id="map" type="button" aria-label="Vue d’en haut"><canvas width="264" height="264"></canvas></button>
+    <div id="tools">
+      <button id="sound" type="button" aria-pressed="true">Couper le son</button>
+      <button id="help" type="button" aria-expanded="false" aria-controls="keys">Commandes</button>
+    </div>
+    <button id="strike" type="button">Frapper</button>
+
+    <section id="keys" hidden aria-label="Commandes">
+      <dl class="by-keys">
+        <dt data-k="move">Flèches</dt><dd>naviguer</dd>
+        <dt>Espace</dt><dd>frapper le sable</dd>
+        <dt>Clic</dt><dd>frapper à distance</dd>
+        <dt>Glisser</dt><dd>tourner la caméra</dd>
+        <dt>Molette</dt><dd>reculer, approcher</dd>
+        <dt>1 à 7</dt><dd>rejouer une note éveillée</dd>
+        <dt>M</dt><dd>voir d’en haut</dd>
+        <dt>R</dt><dd>revenir au dernier diapason</dd>
+      </dl>
+      <dl class="by-touch">
+        <dt>Glisser à gauche</dt><dd>se déplacer</dd>
+        <dt>Taper</dt><dd>sauter, frapper le sable</dd>
+        <dt>Glisser à droite</dt><dd>tourner la caméra</dd>
+        <dt>Toucher une note</dt><dd>la rejouer</dd>
+        <dt>Toucher la carte</dt><dd>voir d’en haut</dd>
+      </dl>
+    </section>
+
+    <section id="ending" aria-live="polite">
+      <p>Un erg est une mer de dunes.</p>
+      <p>C’est aussi une quantité d’énergie, minuscule.</p>
+      <p>Vous étiez le grain.</p>
+      <div><button id="play-plate" type="button">Jouer la plaque</button><button id="go-down" type="button">Redescendre dans le sable</button></div>
+    </section>
+    <button id="down" type="button">Redescendre dans le sable</button>
+  </div>
+  <div id="fail" hidden><p>Cette expérience a besoin de WebGL 2. Activez l’accélération matérielle de votre navigateur, ou ouvrez la page dans une version récente de Chrome, Edge, Firefox ou Safari.</p></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
